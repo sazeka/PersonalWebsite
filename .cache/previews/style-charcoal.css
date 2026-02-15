@@ -1,0 +1,262 @@
+:root {
+  --bg: #f5f5f5;
+  --ink: #1c1c1c;
+  --ink-soft: #525252;
+  --accent: #2f2f2f;
+  --accent-2: #737373;
+  --panel: #fafafa;
+  --line: #d4d4d4;
+  --shadow: 0 14px 36px rgba(23, 23, 23, 0.10);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Source Serif 4", Georgia, serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(197, 157, 95, 0.16), transparent 34%),
+    radial-gradient(circle at 82% 2%, rgba(15, 76, 92, 0.16), transparent 32%),
+    var(--bg);
+  line-height: 1.65;
+}
+
+.container {
+  width: min(980px, 92vw);
+  margin: 0 auto;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(6px);
+  background: rgba(243, 241, 236, 0.85);
+  border-bottom: 1px solid var(--line);
+  z-index: 5;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 4rem;
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+}
+
+.brand,
+.nav a {
+  font-family: "Space Grotesk", Arial, sans-serif;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.brand {
+  font-weight: 700;
+}
+
+main {
+  padding-bottom: 2rem;
+}
+
+.hero {
+  padding: 5.5rem 0 2.5rem;
+  animation: rise 700ms ease both;
+}
+
+.hero-layout {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr minmax(180px, 280px);
+  align-items: center;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.tag {
+  margin: 0;
+  color: var(--ink-soft);
+  font-family: "Space Grotesk", Arial, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Space Grotesk", Arial, sans-serif;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 4rem);
+  margin: 0.5rem 0 1rem;
+}
+
+.lead {
+  font-size: clamp(1.1rem, 2.6vw, 1.35rem);
+  max-width: 66ch;
+  margin-bottom: 1.75rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.profile-photo-wrap {
+  margin: 0;
+  justify-self: end;
+}
+
+.profile-photo {
+  display: block;
+  width: clamp(180px, 25vw, 280px);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.btn {
+  text-decoration: none;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-weight: 500;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  background: #f2efe6;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 1.4rem 1.2rem;
+  margin: 1rem auto;
+  box-shadow: var(--shadow);
+  animation: rise 700ms ease both;
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.chips span {
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: 0.88rem;
+  background: rgba(11, 110, 79, 0.1);
+  color: #094f39;
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+}
+
+.publication-list {
+  padding-left: 1.25rem;
+  margin-bottom: 0;
+}
+
+.publication-list li {
+  margin-bottom: 0.8rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.grid article {
+  background: rgba(232, 163, 52, 0.08);
+  border-radius: 14px;
+  border: 1px solid rgba(232, 163, 52, 0.25);
+  padding: 0.8rem 1rem;
+}
+
+.site-footer {
+  padding: 1.2rem 0 2.2rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 720px) {
+  .nav {
+    align-items: flex-start;
+    padding: 0.55rem 0;
+    gap: 0.4rem;
+    flex-direction: column;
+  }
+
+  .nav ul {
+    flex-wrap: wrap;
+  }
+
+  .hero {
+    padding-top: 4.5rem;
+  }
+
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .profile-photo-wrap {
+    justify-self: start;
+  }
+
+  .profile-photo {
+    width: min(62vw, 260px);
+  }
+
+  h2 {
+    font-size: 1.3rem;
+  }
+}
